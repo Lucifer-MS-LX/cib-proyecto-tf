@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="BiblioSystem">
+  <defs>
+    <linearGradient id="bs-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d47a1"/>
+      <stop offset="55%" stop-color="#1565c0"/>
+      <stop offset="100%" stop-color="#1e88e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bs-grad)"/>
+  <path fill="#ffffff" d="M31 20.5c-3.8-2.4-9.2-3.3-15-2.7a2 2 0 0 0-1.8 2v23.4a2 2 0 0 0 2.2 2c5.4-.6 10.3.3 13.8 2.6a1.5 1.5 0 0 0 2.3-1.3V22a1.8 1.8 0 0 0-1.5-1.5z"/>
+  <path fill="#dbeafe" d="M33 20.5c3.8-2.4 9.2-3.3 15-2.7a2 2 0 0 1 1.8 2v23.4a2 2 0 0 1-2.2 2c-5.4-.6-10.3.3-13.8 2.6a1.5 1.5 0 0 1-2.3-1.3V22a1.8 1.8 0 0 1 1.5-1.5z"/>
+  <rect x="30.8" y="20" width="2.4" height="27.5" rx="1.2" fill="#0d47a1" opacity="0.35"/>
+</svg>

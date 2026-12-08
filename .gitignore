@@ -1,0 +1,65 @@
+# ============================================================
+# .gitignore — Proyecto Final LP1 (Java Web / Tomcat / MySQL)
+# Compatible con IntelliJ IDEA y Eclipse IDE
+# Mantiene el repositorio limpio de archivos de agentes de IA
+# ============================================================
+
+# --- Credenciales reales y secretos locales ---
+db.properties
+WEB-INF/classes/db.properties
+src/**/db.properties
+.env
+.env.*
+*.secret
+*.key
+*.pem
+!db.properties.example
+!WEB-INF/classes/db.properties.example
+!src/**/db.properties.example
+
+# --- Compilados Java y empaquetados generados ---
+*.class
+*.war
+*.ear
+*.zip
+out/
+build/
+target/
+bin/
+sources.txt
+
+# --- IntelliJ IDEA (configuración local del IDE) ---
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# --- Eclipse IDE (metadatos locales dependientes de entorno) ---
+.metadata/
+.settings/
+.classpath
+.project
+.factorypath
+Servers/
+RemoteSystemsTempFiles/
+
+# --- Apache Tomcat / Smart Tomcat / ejecución local ---
+.smarttomcat/
+conf/
+logs/
+temp/
+work/
+webapps/
+*.log
+*.pid
+
+# --- Backups, temporales y archivos del sistema operativo ---
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+

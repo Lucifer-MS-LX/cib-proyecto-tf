@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib xmlns="https://jakarta.ee/xml/ns/jakartaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-jsptaglibrary_3_1.xsd"
+        version="3.1">
+
+    <tlib-version>1.0</tlib-version>
+    <short-name>etiquetas</short-name>
+    <uri>/WEB-INF/etiquetas.tld</uri>
+
+    <tag>
+        <name>estadoBadge</name>
+        <tag-class>etiquetas.EstadoBadgeTag</tag-class>
+        <body-content>empty</body-content>
+        <attribute>
+            <name>estado</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+        <attribute>
+            <name>texto</name>
+            <required>false</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+    </tag>
+
+    <tag>
+        <name>resumenLibros</name>
+        <tag-class>etiquetas.ResumenLibrosTag</tag-class>
+        <body-content>empty</body-content>
+        <attribute>
+            <name>libros</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+            <type>java.util.List</type>
+        </attribute>
+        <attribute>
+            <name>limite</name>
+            <required>false</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+        <attribute>
+            <name>textoVacio</name>
+            <required>false</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+    </tag>
+
+</taglib>

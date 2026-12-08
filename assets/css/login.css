@@ -1,0 +1,95 @@
+@charset "UTF-8";
+
+body.login-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a2e6d 0%, #1565c0 55%, #1e88e5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 940px;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(7, 25, 65, 0.32);
+}
+
+.login-brand-panel {
+    background: linear-gradient(160deg, #0d47a1 0%, #1565c0 60%, #1e88e5 100%);
+    color: #ffffff;
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.login-brand-logo {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    margin-bottom: 1.25rem;
+}
+
+.login-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.75rem 0 0;
+}
+
+.login-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.94rem;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.login-form-panel {
+    padding: 3rem 2.75rem;
+}
+
+.login-form-panel .form-control {
+    padding: 0.72rem 0.9rem;
+    border-radius: 10px;
+}
+
+.login-form-panel .input-group-text {
+    background-color: #f1f5f9;
+    border-color: #dee2e6;
+    color: #1565c0;
+}
+
+.btn-login-submit {
+    background: linear-gradient(135deg, #0d47a1 0%, #1565c0 100%);
+    border: none;
+    color: #ffffff;
+    padding: 0.8rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-login-submit:hover {
+    background: linear-gradient(135deg, #0a3780 0%, #1254a1 100%);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(13, 71, 161, 0.28);
+}
+
+@media (max-width: 767.98px) {
+    .login-form-panel {
+        padding: 2rem 1.5rem;
+    }
+}

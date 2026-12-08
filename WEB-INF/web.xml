@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>BiblioSystem - Sistema de Gestion Bibliotecaria</display-name>
+
+    <!-- Listeners de aplicacion y sesiones (OBJ 2) -->
+    <listener>
+        <listener-class>listeners.AppContextListener</listener-class>
+    </listener>
+    <listener>
+        <listener-class>listeners.SesionListener</listener-class>
+    </listener>
+
+    <!-- Filtros transversales: UTF-8 y Seguridad/Roles/CSRF -->
+    <filter>
+        <filter-name>EncodingFilter</filter-name>
+        <filter-class>filtros.EncodingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>EncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>AuthFilter</filter-name>
+        <filter-class>filtros.AuthFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>AuthFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Servlets controladores (sin duplicar @WebServlet) -->
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/LoginServlet</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>DashboardServlet</servlet-name>
+        <servlet-class>servlet.DashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>DashboardServlet</servlet-name>
+        <url-pattern>/DashboardServlet</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CategoriaServlet</servlet-name>
+        <servlet-class>servlet.CategoriaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CategoriaServlet</servlet-name>
+        <url-pattern>/CategoriaServlet</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LibroServlet</servlet-name>
+        <servlet-class>servlet.LibroServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LibroServlet</servlet-name>
+        <url-pattern>/LibroServlet</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LectorServlet</servlet-name>
+        <servlet-class>servlet.LectorServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LectorServlet</servlet-name>
+        <url-pattern>/LectorServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- Configuracion de sesion HTTP -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- Pagina de entrada -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- Paginas de error controladas -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/WEB-INF/views/acceso-denegado.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error.jsp</location>
+    </error-page>
+
+</web-app>

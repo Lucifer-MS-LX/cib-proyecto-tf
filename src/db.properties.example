@@ -1,0 +1,10 @@
+# Plantilla de configuracion de conexion a MySQL 8 para BiblioSystem.
+# Pasos de uso local:
+# 1. Copiar este archivo como "src/db.properties" (ignorado por .gitignore).
+# 2. Completar db.user y db.password con las credenciales locales de MySQL 8.
+# 3. Al compilar/desplegar, asegurarse de copiar db.properties a "WEB-INF/classes/db.properties".
+# Nunca subir db.properties ni contraseñas reales al repositorio Git.
+
+db.url=jdbc:mysql://localhost:3306/bd_bibliosystem?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima&characterEncoding=UTF-8
+db.user=root
+db.password=
