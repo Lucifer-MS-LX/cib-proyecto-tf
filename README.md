@@ -7,10 +7,10 @@ Proyecto Final de **Lenguaje de Programación I** (IES Cibertec — 3.er ciclo),
 - **Lenguaje / JDK:** Java 21 LTS (`--release 21`, sin funcionalidades preview)
 - **Servidor:** Apache Tomcat 10.1 (Jakarta EE 10 / Servlet 6.0)
 - **Base de datos:** MySQL 8.0 + JDBC puro (`WEB-INF/lib/mysql-connector-j-9.7.0.jar`)
-- **Frontend:** HTML5, Bootstrap 5.3.2, Bootstrap Icons 1.11.3, CSS y JavaScript vanilla
+- **Frontend:** HTML5, Bootstrap 5.3.2 (local en `assets/vendor/`), Bootstrap Icons 1.11.3 (local), CSS (`@media print` para reportes) y JavaScript vanilla (`fetch` / AJAX)
 - **Arquitectura:** MVC (Model 2), DAO, Abstract Factory (`DAOFactory` / `MySQLDAOFactory`), Filters (`EncodingFilter`, `AuthFilter`), Listeners (`AppContextListener`, `SesionListener`) y Custom Tags (`SimpleTagSupport` + `WEB-INF/etiquetas.tld`)
 
-## Alcance actual (Primera Entrega Estabilizada)
+## Alcance técnico completo
 
 - Autenticación y cierre de sesión por `POST` con **PBKDF2WithHmacSHA256** (600,000 iteraciones y salt individual).
 - Gestión de `HttpSession`, rotación de ID de sesión, protección **CSRF**, escape **XSS**, bloqueo HTTP `404` de archivos sensibles (`/src/`, `database.sql`, `.git`, `.properties`) y autorización por ruta/acción en servidor para **ADMINISTRADOR** y **BIBLIOTECARIO**.
@@ -19,6 +19,16 @@ Proyecto Final de **Lenguaje de Programación I** (IES Cibertec — 3.er ciclo),
   1. **Categorías** (`/CategoriaServlet`, exclusivo Administrador).
   2. **Libros** (`/LibroServlet`, Administrador completo; Bibliotecario consulta, registra y edita sin activar/inactivar).
   3. **Lectores** (`/LectorServlet`, Administrador y Bibliotecario).
+- **Caso de uso transaccional maestro-detalle completo + AJAX** (`/PrestamoServlet`, Administrador y Bibliotecario):
+  - Registro atómico de préstamos (`1` a `3` títulos distintos, `1` ejemplar por título) con `setAutoCommit(false)`, bloqueos `SELECT ... FOR UPDATE` ordenados (`id_libro ASC`), `RETURN_GENERATED_KEYS`, `commit`/`rollback` y comprobante PRG.
+  - Registro atómico de **devoluciones parciales y completas** (`type=devoluciones` / `returnItems`) reponiendo `stock_disponible` sin exceder `stock_total` y derivando estado `PARCIAL` o `DEVUELTO`.
+  - Búsqueda dinámica **AJAX** (`fetch` + JSON seguro, `AbortController`, DOM sin `innerHTML`) de lectores elegibles y libros disponibles.
+- **2 casos de uso de consulta independientes** (`/ConsultaServlet`, Administrador y Bibliotecario, solo lectura):
+  1. **Catálogo y disponibilidad** (`type=catalogo`: título, autor, ISBN, categoría y disponibilidad).
+  2. **Historial de préstamos** (`type=prestamos`: código, lector, rango de fechas y estado diferenciando estados persistidos vs. `VENCIDO` calculado).
+- **2 casos de uso de reporte consolidados** (`/ReporteServlet`, exclusivo Administrador, con `@media print` y exportación CSV segura para Excel):
+  1. **Préstamos por período** (`type=periodo` / `periodoCsv`).
+  2. **Libros más prestados** (`type=libros` / `librosCsv`).
 
 ## Estructura del proyecto (portable IntelliJ IDEA ↔ Eclipse)
 
@@ -27,21 +37,22 @@ cib-proyecto-tf/
 ├── index.jsp                          # Redirección de entrada a LoginServlet/DashboardServlet
 ├── database.sql                       # Esquema MySQL 8 (8 tablas) + semillas PBKDF2 (idempotente)
 ├── assets/
-│   ├── css/                           # app.css, login.css
-│   └── js/                            # app.js (validaciones y modal POST+CSRF)
+│   ├── css/                           # app.css (con @media print), login.css
+│   ├── js/                            # app.js, http.js, prestamos-ajax.js
+│   └── vendor/                        # Bootstrap 5.3.2 y Bootstrap Icons 1.11.3 locales (sin CDN)
 ├── docs/                              # Artefactos RUP y documentación académica
 ├── src/                               # Código fuente Java (separado de WEB-INF/classes)
 │   ├── db.properties.example          # Plantilla versionada sin credenciales reales
 │   ├── database/                      # MysqlConexion, TestConexion
-│   ├── entidades/                     # JavaBeans y DashboardKpiDTO
-│   ├── interfaces/                    # Contratos DAO
+│   ├── entidades/                     # JavaBeans y DTOs (DashboardKpiDTO, Reporte*DTO)
+│   ├── interfaces/                    # Contratos DAO (Login, Dashboard, Categoria, Libro, Lector, Prestamo, Consulta, Reporte)
 │   ├── modelos/                       # Implementaciones JDBC puras
 │   ├── dao/                           # DAOFactory, MySQLDAOFactory (solo MySQL)
-│   ├── servlet/                       # Controladores HttpServlet
+│   ├── servlet/                       # Controladores HttpServlet (Login, Dashboard, Categoria, Libro, Lector, Prestamo, Consulta, Reporte)
 │   ├── filtros/                       # EncodingFilter, AuthFilter
 │   ├── listeners/                     # AppContextListener, SesionListener
 │   ├── etiquetas/                     # EstadoBadgeTag, ResumenLibrosTag
-│   └── util/                          # PasswordUtil, CsrfUtil, HtmlUtil, ValidadorUtil, FlashUtil
+│   └── util/                          # PasswordUtil, CsrfUtil, HtmlUtil, JsonUtil, CsvUtil, ValidadorUtil, FlashUtil, NegocioException
 └── WEB-INF/
     ├── web.xml                        # Descriptor Jakarta EE 6.0
     ├── etiquetas.tld                  # Descriptor Custom Tags Jakarta 3.1

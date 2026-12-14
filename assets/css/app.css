@@ -33,6 +33,7 @@ body {
     z-index: 1030;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
     box-shadow: 4px 0 20px rgba(13, 71, 161, 0.14);
 }
 
@@ -260,5 +261,37 @@ body {
     }
     .app-content {
         padding: 1rem;
+    }
+}
+
+/* Impresion limpia para reportes */
+.print-only {
+    display: none;
+}
+
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+    .app-sidebar,
+    .app-sidebar-mobile,
+    .app-topbar,
+    .app-footer,
+    .no-print {
+        display: none !important;
+    }
+    .app-main {
+        margin-left: 0 !important;
+    }
+    .app-content {
+        padding: 0 !important;
+    }
+    .print-only {
+        display: block !important;
+    }
+    .card-clean {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
     }
 }

@@ -42,7 +42,10 @@ public class AuthFilter implements Filter {
             "/DashboardServlet", Set.of(Rol.ADMINISTRADOR, Rol.BIBLIOTECARIO),
             "/CategoriaServlet", Set.of(Rol.ADMINISTRADOR),
             "/LibroServlet", Set.of(Rol.ADMINISTRADOR, Rol.BIBLIOTECARIO),
-            "/LectorServlet", Set.of(Rol.ADMINISTRADOR, Rol.BIBLIOTECARIO)
+            "/LectorServlet", Set.of(Rol.ADMINISTRADOR, Rol.BIBLIOTECARIO),
+            "/PrestamoServlet", Set.of(Rol.ADMINISTRADOR, Rol.BIBLIOTECARIO),
+            "/ConsultaServlet", Set.of(Rol.ADMINISTRADOR, Rol.BIBLIOTECARIO),
+            "/ReporteServlet", Set.of(Rol.ADMINISTRADOR)
     );
 
     @Override

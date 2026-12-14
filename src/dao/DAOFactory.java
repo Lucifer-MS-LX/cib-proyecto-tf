@@ -1,10 +1,13 @@
 package dao;
 
 import interfaces.CategoriaInterface;
+import interfaces.ConsultaInterface;
 import interfaces.DashboardInterface;
 import interfaces.LectorInterface;
 import interfaces.LibroInterface;
 import interfaces.LoginInterface;
+import interfaces.PrestamoInterface;
+import interfaces.ReporteInterface;
 
 /**
  * Fabrica abstracta de DAOs (Patron Abstract Factory) para BiblioSystem.
@@ -25,6 +28,12 @@ public abstract class DAOFactory {
     public abstract LibroInterface getLibro();
 
     public abstract LectorInterface getLector();
+
+    public abstract PrestamoInterface getPrestamo();
+
+    public abstract ConsultaInterface getConsulta();
+
+    public abstract ReporteInterface getReporte();
 
     public static DAOFactory getDaoFactory(int tipo) {
         if (tipo == MYSQL) {

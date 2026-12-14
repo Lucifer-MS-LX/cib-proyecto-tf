@@ -79,6 +79,33 @@
         <url-pattern>/LectorServlet</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>PrestamoServlet</servlet-name>
+        <servlet-class>servlet.PrestamoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PrestamoServlet</servlet-name>
+        <url-pattern>/PrestamoServlet</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ConsultaServlet</servlet-name>
+        <servlet-class>servlet.ConsultaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ConsultaServlet</servlet-name>
+        <url-pattern>/ConsultaServlet</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>ReporteServlet</servlet-name>
+        <servlet-class>servlet.ReporteServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ReporteServlet</servlet-name>
+        <url-pattern>/ReporteServlet</url-pattern>
+    </servlet-mapping>
+
     <!-- Configuracion de sesion HTTP -->
     <session-config>
         <session-timeout>30</session-timeout>

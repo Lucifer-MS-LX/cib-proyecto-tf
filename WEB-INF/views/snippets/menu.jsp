@@ -53,6 +53,50 @@
         </a>
     </nav>
 
+    <div class="sidebar-section-title">Operaciones</div>
+    <nav class="nav flex-column sidebar-nav">
+        <a class="nav-link <%= "prestamos".equals(modActivo) ? "active" : "" %>"
+           href="<%= HtmlUtil.esc(ctxMenu) %>/PrestamoServlet?type=new">
+            <i class="bi bi-arrow-left-right"></i>
+            <span>Prestamos</span>
+        </a>
+        <a class="nav-link <%= "devoluciones".equals(modActivo) ? "active" : "" %>"
+           href="<%= HtmlUtil.esc(ctxMenu) %>/PrestamoServlet?type=devoluciones">
+            <i class="bi bi-box-arrow-in-left"></i>
+            <span>Devoluciones</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-section-title">Consultas</div>
+    <nav class="nav flex-column sidebar-nav">
+        <a class="nav-link <%= "consulta-catalogo".equals(modActivo) ? "active" : "" %>"
+           href="<%= HtmlUtil.esc(ctxMenu) %>/ConsultaServlet?type=catalogo">
+            <i class="bi bi-search"></i>
+            <span>Catalogo y Disponibilidad</span>
+        </a>
+        <a class="nav-link <%= "consulta-prestamos".equals(modActivo) ? "active" : "" %>"
+           href="<%= HtmlUtil.esc(ctxMenu) %>/ConsultaServlet?type=prestamos">
+            <i class="bi bi-clock-history"></i>
+            <span>Historial de Prestamos</span>
+        </a>
+    </nav>
+
+    <% if (esAdminMenu) { %>
+    <div class="sidebar-section-title">Reportes</div>
+    <nav class="nav flex-column sidebar-nav">
+        <a class="nav-link <%= "reporte-periodo".equals(modActivo) ? "active" : "" %>"
+           href="<%= HtmlUtil.esc(ctxMenu) %>/ReporteServlet?type=periodo">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Prestamos por Periodo</span>
+        </a>
+        <a class="nav-link <%= "reporte-libros".equals(modActivo) ? "active" : "" %>"
+           href="<%= HtmlUtil.esc(ctxMenu) %>/ReporteServlet?type=libros">
+            <i class="bi bi-trophy"></i>
+            <span>Libros Mas Prestados</span>
+        </a>
+    </nav>
+    <% } %>
+
     <div class="sidebar-footer">
         <form action="<%= HtmlUtil.esc(ctxMenu) %>/LoginServlet" method="post" class="m-0">
             <input type="hidden" name="type" value="logout">
@@ -104,6 +148,50 @@
                 <span>Lectores</span>
             </a>
         </nav>
+
+        <div class="sidebar-section-title">Operaciones</div>
+        <nav class="nav flex-column sidebar-nav">
+            <a class="nav-link <%= "prestamos".equals(modActivo) ? "active" : "" %>"
+               href="<%= HtmlUtil.esc(ctxMenu) %>/PrestamoServlet?type=new">
+                <i class="bi bi-arrow-left-right"></i>
+                <span>Prestamos</span>
+            </a>
+            <a class="nav-link <%= "devoluciones".equals(modActivo) ? "active" : "" %>"
+               href="<%= HtmlUtil.esc(ctxMenu) %>/PrestamoServlet?type=devoluciones">
+                <i class="bi bi-box-arrow-in-left"></i>
+                <span>Devoluciones</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section-title">Consultas</div>
+        <nav class="nav flex-column sidebar-nav">
+            <a class="nav-link <%= "consulta-catalogo".equals(modActivo) ? "active" : "" %>"
+               href="<%= HtmlUtil.esc(ctxMenu) %>/ConsultaServlet?type=catalogo">
+                <i class="bi bi-search"></i>
+                <span>Catalogo y Disponibilidad</span>
+            </a>
+            <a class="nav-link <%= "consulta-prestamos".equals(modActivo) ? "active" : "" %>"
+               href="<%= HtmlUtil.esc(ctxMenu) %>/ConsultaServlet?type=prestamos">
+                <i class="bi bi-clock-history"></i>
+                <span>Historial de Prestamos</span>
+            </a>
+        </nav>
+
+        <% if (esAdminMenu) { %>
+        <div class="sidebar-section-title">Reportes</div>
+        <nav class="nav flex-column sidebar-nav">
+            <a class="nav-link <%= "reporte-periodo".equals(modActivo) ? "active" : "" %>"
+               href="<%= HtmlUtil.esc(ctxMenu) %>/ReporteServlet?type=periodo">
+                <i class="bi bi-bar-chart-line"></i>
+                <span>Prestamos por Periodo</span>
+            </a>
+            <a class="nav-link <%= "reporte-libros".equals(modActivo) ? "active" : "" %>"
+               href="<%= HtmlUtil.esc(ctxMenu) %>/ReporteServlet?type=libros">
+                <i class="bi bi-trophy"></i>
+                <span>Libros Mas Prestados</span>
+            </a>
+        </nav>
+        <% } %>
 
         <div class="sidebar-footer">
             <form action="<%= HtmlUtil.esc(ctxMenu) %>/LoginServlet" method="post" class="m-0">
